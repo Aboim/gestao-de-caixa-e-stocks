@@ -1,0 +1,11 @@
+# Mesmas versões para Backend e Frontend (versões mais recentes)
+# Backend
+fastapi==0.129.0
+pydantic==2.12.5
+sqlalchemy==2.0.46
+uvicorn==0.41.0
+python-jose[cryptography]==3.4.0
+passlib[bcrypt]==1.7.4
+# Frontend (Flet + cliente HTTP)
+flet[all]==0.80.5
+httpx==0.28.1
