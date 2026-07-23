@@ -129,6 +129,29 @@ def read_returns(skip: int = 0, limit: int = 100, db: Session = Depends(get_db))
     return crud.get_returns(db, skip=skip, limit=limit)
 
 
+@app.get("/dashboard/summary", response_model=schemas.DashboardSummary, dependencies=[Depends(auth.get_current_user)])
+def dashboard_summary(db: Session = Depends(get_db)):
+    items = crud.get_items(db, skip=0, limit=10000)
+    sales = crud.get_sales(db, skip=0, limit=10000)
+    returns = crud.get_returns(db, skip=0, limit=10000)
+
+    total_products = len(items)
+    total_stock_value = sum((item.Stock or 0) * (item.unitPrice or 0) for item in items)
+    total_sales_count = len(sales)
+    total_revenue = sum(sale.Saletotal or 0 for sale in sales)
+    total_returns_count = len(returns)
+    low_stock_products = len([item for item in items if (item.Stock or 0) < 5])
+
+    return schemas.DashboardSummary(
+        total_products=total_products,
+        total_stock_value=total_stock_value,
+        total_sales_count=total_sales_count,
+        total_revenue=total_revenue,
+        total_returns_count=total_returns_count,
+        low_stock_products=low_stock_products,
+    )
+
+
 #@app.get("/users/{user_id}", response_model=schemas.User)
 #def read_user(user_id: int, db: Session = Depends(get_db)):
 #    db_user = crud.get_user(db, user_id=user_id)

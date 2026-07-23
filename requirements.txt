@@ -9,3 +9,5 @@ passlib[bcrypt]==1.7.4
 # Frontend (Flet + cliente HTTP)
 flet[all]==0.80.5
 httpx==0.28.1
+# Testes
+pytest==8.4.2

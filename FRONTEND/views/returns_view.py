@@ -264,7 +264,7 @@ class ReturnsView:
                         vertical_alignment=ft.CrossAxisAlignment.CENTER,
                         spacing=12,
                     ),
-                    padding=ft.padding.symmetric(vertical=6),
+                    padding=ft.Padding(top=6, bottom=6, left=0, right=0),
                     border=ft.Border(bottom=ft.BorderSide(1, CARD_BORDER)),
                 )
             )

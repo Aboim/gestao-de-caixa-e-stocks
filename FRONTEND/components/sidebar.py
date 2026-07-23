@@ -36,7 +36,7 @@ def build_sidebar(
                 spacing=14,
                 alignment=ft.MainAxisAlignment.START,
             ),
-            padding=ft.padding.symmetric(horizontal=20, vertical=14),
+            padding=ft.Padding(left=20, top=14, right=20, bottom=14),
             bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST if selected else None,
             border_radius=RADIUS,
             data=idx,
@@ -104,7 +104,7 @@ def build_sidebar(
             horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
         ),
         width=SIDEBAR_WIDTH,
-        padding=ft.padding.only(top=24, left=16, right=16, bottom=20),
+        padding=ft.Padding(top=24, left=16, right=16, bottom=20),
         bgcolor=SURFACE_VARIANT,
         border=ft.Border(right=ft.BorderSide(1, ft.Colors.OUTLINE_VARIANT)),
     )

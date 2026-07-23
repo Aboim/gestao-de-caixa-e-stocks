@@ -123,7 +123,7 @@ class CaixaView:
                                     content=ft.Text("Adicionar (+1)", size=14, weight=ft.FontWeight.W_500, color=ON_PRIMARY),
                                     alignment=ft.Alignment.CENTER,
                                     bgcolor=PRIMARY,
-                                    padding=ft.padding.symmetric(horizontal=16, vertical=10),
+                                    padding=ft.Padding(left=16, top=10, right=16, bottom=10),
                                     border_radius=RADIUS,
                                 ),
                             ],

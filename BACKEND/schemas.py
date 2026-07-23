@@ -63,6 +63,15 @@ class Return(ReturnBase):
         from_attributes = True
 
 
+class DashboardSummary(BaseModel):
+    total_products: int
+    total_stock_value: float
+    total_sales_count: int
+    total_revenue: float
+    total_returns_count: int
+    low_stock_products: int
+
+
 class Item(ItemBase):
     id: int
     ProductName: str
